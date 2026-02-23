@@ -1,0 +1,522 @@
+<!DOCTYPE html><html lang="pt-BR"><head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Six Gym | Academia
+</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
+          Oxygen, Ubuntu, Cantarell, sans-serif;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+
+      .header {
+        background-color: white;
+        padding: 15px 20px;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        font-size: 20px;
+        font-weight: bold;
+        color: #0066cc;
+      }
+
+      .hero-image {
+        width: 100%;
+        height: 300px;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-size: 48px;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .hero-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        background-color: white;
+      }
+
+      .event-header {
+        background-color: #00c853;
+        color: white;
+        padding: 12px 20px;
+        font-size: 12px;
+        font-weight: 600;
+        display: flex;
+        align-items: center;
+        gap: 5px;
+      }
+
+      .event-title {
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .event-title h1 {
+        font-size: 22px;
+        color: #333;
+        margin-bottom: 15px;
+        line-height: 1.3;
+      }
+
+      .event-meta {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        font-size: 14px;
+        color: #666;
+      }
+
+      .meta-item {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .meta-icon {
+        width: 16px;
+        height: 16px;
+        color: #666;
+      }
+
+      .ticket-section {
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .ticket-card {
+        border: 2px solid #e0e0e0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 15px;
+        transition: all 0.3s ease;
+      }
+
+      .ticket-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      }
+
+      .ticket-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+      }
+
+      .ticket-name {
+        font-size: 18px;
+        font-weight: bold;
+      }
+
+      .ticket-description {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+        margin-bottom: 15px;
+      }
+
+      .buy-button {
+        width: 100%;
+        padding: 15px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        color: white;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+      }
+
+      .buy-button:hover {
+        transform: scale(1.02);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+      }
+
+      .especial {
+        border-color: #4caf50;
+      }
+
+      .especial .ticket-name {
+        color: #4caf50;
+      }
+
+      .especial .buy-button {
+        background: linear-gradient(135deg, #4caf50 0%, #45a049 100%);
+      }
+
+      .premium {
+        border-color: #2196f3;
+      }
+
+      .premium .ticket-name {
+        color: #2196f3;
+      }
+
+      .premium .buy-button {
+        background: linear-gradient(135deg, #2196f3 0%, #1976d2 100%);
+      }
+
+      .vip {
+        border-color: #ff9800;
+      }
+
+      .vip .ticket-name {
+        color: #ff9800;
+      }
+
+      .vip .buy-button {
+        background: linear-gradient(135deg, #ff9800 0%, #f57c00 100%);
+      }
+
+      .diamond {
+        border-color: #9c27b0;
+        background: linear-gradient(
+          135deg,
+          rgba(156, 39, 176, 0.05) 0%,
+          rgba(142, 36, 170, 0.05) 100%
+        );
+      }
+
+      .diamond .ticket-name {
+        color: #9c27b0;
+      }
+
+      .diamond .buy-button {
+        background: linear-gradient(135deg, #9c27b0 0%, #7b1fa2 100%);
+      }
+
+      .event-details {
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+
+      .event-details h2 {
+        font-size: 18px;
+        margin-bottom: 15px;
+        color: #333;
+      }
+
+      .event-details p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #666;
+        margin-bottom: 10px;
+      }
+
+      .info-section {
+        padding: 20px;
+        border-bottom: 1px solid #e0e0e0;
+      }
+
+      .info-section h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .info-section p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #666;
+      }
+
+      .location-section {
+        padding: 20px;
+        background-color: #f9f9f9;
+      }
+
+      .location-section h3 {
+        font-size: 16px;
+        margin-bottom: 10px;
+        color: #333;
+      }
+
+      .location-section p {
+        font-size: 14px;
+        color: #666;
+        line-height: 1.5;
+      }
+
+      .footer {
+        background-color: #333;
+        color: white;
+        padding: 30px 20px;
+        text-align: center;
+      }
+
+      .footer-logo {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 15px;
+        margin-top: 20px;
+      }
+
+      .social-icon {
+        width: 40px;
+        height: 40px;
+        background-color: #0066cc;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        text-decoration: none;
+        transition: background-color 0.3s;
+      }
+
+      .social-icon:hover {
+        background-color: #0052a3;
+      }
+
+      .benefits-list {
+        list-style: none;
+        padding-left: 0;
+      }
+
+      .benefits-list li {
+        padding: 8px 0;
+        padding-left: 20px;
+        position: relative;
+        font-size: 14px;
+        color: #555;
+      }
+
+      .benefits-list li:before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        color: inherit;
+        font-weight: bold;
+      }
+
+      @media (max-width: 768px) {
+        .hero-image {
+          height: auto;
+          /* show full image height on mobile */
+        }
+
+        .hero-image img {
+          width: 100%;
+          height: auto;
+          /* avoid cropping; keep aspect ratio */
+          object-fit: contain;
+        }
+
+        .event-title h1 {
+          font-size: 18px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+  <div class="header">
+  <div class="logo">
+    <img src="images/logo-bd-rb.svg" style="color: red;">
+  </div>
+</div>
+
+
+    <div class="hero-image">
+      <img src="images/banner.png" alt="">
+    </div>
+
+    <div class="container">
+      <div class="event-header">🇧🇷 Português</div>
+
+      <div class="event-title">
+        <h1>Six Gym | Academia
+</h1>
+        <div class="event-meta">
+          <div class="meta-item">📅 Inauguração: 02/03/2026 </div>
+          <div class="meta-item">🕐Horário: ⏰05h00 </div>
+          <div class="meta-item">📍Localização: Rua Filisbino Francischini, 25, Bairro Imigrante Farroupilha - RS
+
+</div>
+        </div>
+      </div>
+
+      <div class="ticket-section">
+        <h2 style="font-size: 20px; margin-bottom: 20px">
+          Escolha seu plano
+        </h2>
+
+        <div class="ticket-card especial">
+          <div class="ticket-header">
+            <div class="ticket-name">PLANO ELITE   R$: 249,00</div>
+          </div>
+          <div class="ticket-description">
+            <ul class="benefits-list">
+              <li>Acesso ilimitado à academia</li>
+              <li>04:00 horas de estacionamento</li>
+              <li>Atendimento semi-personal</li>
+              <li>Aulão Detox</li>
+              <li>Sala VIP de alongamento</li>
+              <li>Benefícios exclusivos</li>
+              
+
+             
+          </div>
+          <a href="https://seguro.academiacontorno.site/api/public/shopify?product=997939275482&store=9979">
+            <button class="buy-button">ADQUIRIR AGORA</button>
+          </a>
+        </div>
+<div class="ticket-card especial">
+          <div class="ticket-header">
+            <div class="ticket-name">PLANO LIGHT   R$: 97,90</div>
+          </div>
+          <div class="ticket-description">
+            <ul class="benefits-list">
+              <li>Acesso 4x por semana</li>
+              <li>01:30 de estacionamento</li>
+              <li>Atendimento semi-personal</li>
+             
+             
+          </div>
+          <a href="https://seguro.academiacontorno.site/api/public/shopify?product=997975738189&store=9979">
+            <button class="buy-button">ADQUIRIR AGORA</button>
+          </a>
+        </div>
+ <div class="ticket-card especial">
+          <div class="ticket-header">
+            <div class="ticket-name">PLANO START   R$: 197,90</div>
+          </div>
+          <div class="ticket-description">
+            <ul class="benefits-list">
+              <li>Acesso 5x por semana</li>
+              <li>01:30 de estacionamento</li>
+              <li>Atendimento semi-personal
+</li>
+
+             
+          </div>
+          <a href="https://seguro.academiacontorno.site/api/public/shopify?product=997953518328&store=9979">
+            <button class="buy-button">ADQUIRIR AGORA</button>
+          </a>
+        </div>
+<div class="ticket-card especial">
+          <div class="ticket-header">
+            <div class="ticket-name">PLANO TOTAL   R$: 229,25</div>
+          </div>
+          <div class="ticket-description">
+            <ul class="benefits-list">
+              <li>Acesso ilimitado à academia</li>
+              <li>01:30 de estacionamento</li>
+              <li>Atendimento semi-personal</li>
+              <li>Aulão Detox</li>
+              <li>Sala VIP de alongamento</li>
+             
+          </div>
+          <a href="https://seguro.academiacontorno.site/api/public/shopify?product=997933175959&store=9979">
+            <button class="buy-button">ADQUIRIR AGORA</button>
+          </a>
+        </div>
+
+
+      <div class="event-details">
+        <h2>SIX GYM</h2>
+        <p><strong>INFORMAÇÕES IMPORTANTES</strong></p>
+                <p>
+         ⚠️ O pagamento antecipado é apenas para garantir o valor promocional de R$97,90 no plano light
+        </p>
+        <p><strong>Data:</strong> 02/03/2026 </p>
+        <p><strong>Horário: 05:00</strong></p>
+        <p></p>
+        <p></p>
+        </p>
+        <p>
+        🗓️ A contagem começa somente em 02/03, dia em que a academia abre oficialmente
+        </p>
+      </div>
+
+      <div class="location-section">
+        <h3>📍 Endereço</h3>
+        <p>
+           Rua Filisbino Francischini, 25, Bairro Imigrante Farroupilha - RS<br>
+        </p>
+      </div>
+
+<div class="info-section">
+
+  <!-- Botão WhatsApp -->
+  <a href="https://wa.me/5551982560038" target="_blank" class="whatsapp-btn">
+    Suporte via WhatsApp
+  </a>
+
+  <h3>Horário de Atendimento</h3>
+  <p>
+    Seg a Sex: 9:00h às 20:00h<br>
+    Sábado: 9:00h às 18:00h
+  </p>
+
+</div>
+
+
+    <div class="footer">
+      <div class="footer-logo">SIX GYM</div>
+      <p>
+        
+      </p>
+      <div class="social-links">
+        <a href="#" class="social-icon">📘</a>
+        <a href="#" class="social-icon">📱</a>
+        <a href="#" class="social-icon">📧</a>
+      </div>
+      <p style="margin-top: 20px; font-size: 12px">
+        © Todos os direitos reservados
+      </p>
+    </div>
+
+    <style>
+.whatsapp-btn {
+  display: inline-block;
+  margin-bottom: 12px;
+  padding: 10px 16px;
+  background-color: #25D366;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 6px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.whatsapp-btn:hover {
+  background-color: #1ebe5d;
+}
+</style>
+
+  
+
+</body></html>
